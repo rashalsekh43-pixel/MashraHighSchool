@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mashra High School • Birbhum, West Bengal</title>
+<link rel="icon" href="crest.webp"><link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script></head>
+<body>
+<header id="home">
+<nav>
+<a href="#home" class="brand"><img src="crest.webp" alt="">Mashra High School</a>
+<button id="menu" aria-expanded="false" aria-label="Navigation">☰</button>
+<div id="links"><a href="#home">Home</a><a href="#about">About</a><a href="#study">Study Materials</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<a class="pill" href="#admin"><i data-icon="lock"></i>Admin</a>
+</nav>
+<div class="intro">
+<small><span></span> EST. 1970 &nbsp; • &nbsp; BIRBHUM, WEST BENGAL</small>
+<h1>Mashra<br>High School</h1>
+<p lang="bn">মাসড়া উচ্চ বিদ্যালয়</p>
+<div class="actions"><a class="pill" href="#study"><i data-icon="book"></i>Study Materials</a><a href="#notices"><i data-icon="bell"></i>Notice Board</a></div>
+</div>
+<div class="facts">
+<div><i data-icon="cap"></i><div>Classes 5–12<em>Grades offered</em></div></div>
+<div><i data-icon="book"></i><div>Bengali<em>Medium of instruction</em></div></div>
+<div><i data-icon="school"></i><div>State Board<em>WBBSE &amp; WBCHSE</em></div></div>
+<div><i data-icon="pin"></i><div>Rampurhat-I<em>Birbhum, West Bengal</em></div></div>
+</div>
+</header>
+<main>
+<section id="study">
+<small>STUDENT CORNER</small><h2>Study Materials</h2>
+<div id="grades"></div>
+<div class="card">
+<label>Subject <select id="subject"></select></label>
+<div id="lesson"></div>
+</div>
+</section>
+<section id="notices"><small>SCHOOL UPDATES</small><h2>Notice Board</h2><div id="board" aria-live="polite"></div></section>
+<section id="about"><small>ABOUT OUR SCHOOL</small><h2>Serving Mashra since 1970</h2>
+<p>Mashra High School is a co-educational Bengali-medium school in the Rampurhat-I block of Birbhum, West Bengal. Students study here from Class 5 through higher secondary, preparing for the Madhyamik and Higher Secondary examinations.</p>
+<h3>Campus facilities</h3><p>The school provides drinking water, electricity, separate toilets and mid-day meals prepared on campus.</p>
+<a href="https://schools.org.in/birbhum/19081206902/mashra-high-school.html">School directory · UDISE 19081206902 ↗</a></section>
+<section id="gallery"><small>GALLERY</small><h2>Our Campus</h2><div class="photos"><a href="exterior.webp"><img src="exterior.webp" alt="School building"></a><a href="interior.webp"><img src="interior.webp" alt="School courtyard"></a></div></section>
+<section id="contact"><small>CONTACT</small><h2>Visit Mashra High School</h2><p>Mashra, Rampurhat-I, Birbhum, West Bengal 731216, India</p>
+<a href="mailto:126mashrahs@gmail.com">126mashrahs@gmail.com</a> · <a href="https://maps.google.com/maps?q=24.132332,87.6732507">Directions ↗</a>
+<iframe title="Campus location" loading="lazy" src="https://maps.google.com/maps?q=24.132332,87.6732507&z=17&output=embed"></iframe></section>
+<footer><a href="#home">↑ Mashra High School</a> · <a href="#admin">Admin login</a> · <a href="https://rashal-dev.pages.dev">Contact developer</a></footer>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>School admin</h2>
+<form id="login"><label>Admin password<input type="password" autocomplete="current-password" name="password" required></label><button class="pill">Sign in</button></form>
+<div id="panel" hidden><button id="logout">Sign out</button>
+<form id="publish">
+<label>Publish to<select name="kind"><option value="notice">Notice board</option><option value="lecture">YouTube lectures</option><option value="resource">Study materials</option></select></label>
+<div id="target" hidden><label>Class<select name="grade"></select></label><label>Subject<select name="subject"></select></label></div>
+<label>Title<input name="title" required maxlength="120"></label>
+<label id="bodyLabel">Notice text</label><textarea aria-labelledby="bodyLabel" name="body" required maxlength="4000"></textarea>
+<button class="pill">Publish</button></form><h3>Published items</h3><div id="items"></div></div>
+<p role="status" id="message"></p></dialog>
+</body></html>

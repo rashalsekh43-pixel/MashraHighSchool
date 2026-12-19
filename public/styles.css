@@ -1,0 +1,84 @@
+*{box-sizing:border-box}
+:root{--ink:#092650;--blue:#104dc6;color:var(--ink);font:16px Arial,sans-serif;background:#eef6ff}
+body,h1,h2{margin:0}
+header{padding:24px 5% 0;background:linear-gradient(90deg,#eaf6ffff 0%,#eaf6ff 23%,#eaf6ffda 38%,#eaf6ff00 59%),url(campus.webp) 21vw center/cover no-repeat;position:relative}
+nav,.facts,.card,article,dialog{background:linear-gradient(135deg,#ffffffed,#e6f2ffd9);backdrop-filter:blur(22px);border:1px solid white;box-shadow:0 12px 40px #173e751a,inset 0 -2px 4px #90abc537;border-radius:24px}
+nav,.brand,#links,.actions,.actions a,.facts>div,.pill,#grades{display:flex;align-items:center;gap:12px}
+nav{padding:10px 20px;justify-content:space-between;border-radius:50px;font-weight:600;font-size:14px}
+.brand{font:bold 22px Georgia;letter-spacing:-.6px}
+.brand img{width:49px;border-radius:50%}
+#links{gap:2vw}
+a{text-decoration:none;color:inherit}
+#links a{padding:10px 0;border-bottom:2px solid transparent}
+#links a:hover,#links a:first-child{color:var(--blue);border-color:currentColor}
+button,.actions a,.pill,select{border:1px solid white;background:#ffffffbd;font:600 15px Arial;color:inherit;cursor:pointer;border-radius:40px;padding:14px 22px;box-shadow:0 4px 14px #153d7620}
+.pill,#grades .selected{background:linear-gradient(#2366dc,#073ca3);color:white;border-color:#427cec}
+button:hover,.actions a:hover,.pill:hover{filter:brightness(.93)}
+#menu{display:none}
+i{display:inline-flex}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intro{padding:clamp(75px,8vw,145px) 2% 70px}
+small{color:#1048a1;font:bold 12px Arial;letter-spacing:2px}
+small span{display:inline-block;background:var(--blue);height:2px;width:32px;vertical-align:middle;margin-right:8px}
+h1,h2{font:normal clamp(72px,7.6vw,132px)/.96 Georgia;letter-spacing:-.055em}
+h1{margin-top:22px}
+.intro p{font-size:28px;margin:20px 0 34px;color:#22467c}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:26px 0;transform:translateY(35%);font-weight:bold;font-size:18px}
+.facts>div{padding-left:12%;border-left:1px solid #a3b8ce73}
+.facts>div:first-child{border:0}
+.facts i{padding:14px;background:linear-gradient(140deg,white,#c5dfff);border-radius:16px;color:#144bb2}
+.facts svg{width:26px;height:26px}
+em{display:block;font:14px Arial;color:#455971;margin-top:6px}
+main{margin:48px auto;width:90%;max-width:1260px}
+section{padding:56px 0;border-bottom:1px solid #cfdded}
+h2{font-size:clamp(36px,4vw,64px);margin:12px 0 26px}
+#grades{flex-wrap:wrap;margin-bottom:20px}
+#grades button{flex:1;white-space:nowrap;padding:13px}
+.card,article,dialog{padding:26px;margin-bottom:14px}
+p,li{line-height:1.65;max-width:78ch}
+main a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.photos img,iframe{width:100%;height:300px;object-fit:cover;border-radius:22px;border:none}
+iframe,footer{margin-top:28px}
+article p{white-space:pre-wrap}
+article,dialog{overflow-wrap:anywhere}
+dialog{width:min(94%,530px);margin:auto;color:inherit;background:#eff7ff}
+dialog::backdrop{background:#08234588;backdrop-filter:blur(6px)}
+#close{float:right}
+label{font-weight:bold}
+input,textarea,select{padding:12px;border-radius:12px;border:1px solid #baccdf;font:inherit;background:white;max-width:100%}
+form input,form select,textarea{display:block;width:100%;margin:6px 0 18px}
+textarea{height:110px}
+form{margin-top:24px}
+@media(max-width:1050px){
+#menu{display:block;margin-left:auto;padding:10px}
+#links{display:none}
+#links.open{display:grid;position:absolute;top:105%;right:0;padding:22px;background:white;border-radius:18px}
+nav{position:relative;z-index:1}
+.facts{grid-template-columns:1fr 1fr;row-gap:18px;transform:translateY(18%)}
+}
+@media(max-width:720px){
+header{padding:14px 4% 0;background:linear-gradient(#e6f5ff 46%,transparent 66%),url(campus.webp) center bottom/auto 54% no-repeat,#e6f5ff}
+nav{padding:7px;gap:6px}
+.brand{font-size:16px;gap:5px}
+.brand img{width:34px}
+nav .pill,#menu{padding:9px;font-size:13px}
+nav i{display:none}
+.intro{padding:46px 0 280px;text-align:center}
+small{font-size:10px;letter-spacing:1.3px}
+small span{display:none}
+h1{font-size:16vw;margin-top:15px}
+.intro p{font-size:21px;margin:12px 0 20px}
+.actions{justify-content:center;gap:6px}
+.actions a{padding:12px 10px;font-size:13px;gap:5px}
+.facts{padding:17px 0;font-size:14px}
+.facts>div{padding-left:5%;gap:6px}
+.facts i{padding:5px}
+.facts svg{width:17px;height:17px}
+em{font-size:11px}
+main{margin-top:22px}
+.photos{grid-template-columns:1fr}
+.card,article,dialog{padding:18px}
+#grades{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#grades button{padding:12px 0;font-size:13px}
+}
