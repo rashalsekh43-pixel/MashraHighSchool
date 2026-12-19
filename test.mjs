@@ -37,7 +37,7 @@ const feed=await (await call('GET')).json();
 assert.equal(feed.admin,false);
 assert.equal(feed.entries.length,1);
 assert.equal(feed.entries[0].title,'Event');
-import {parseIssue} from './github-feed.js';
+import {parseIssue} from './public/feed.mjs';
 const issue={state:'open',title:'[MHS notice] School event',body:'Public notice',user:{id:261776700}};
 assert.equal(parseIssue(issue).title,'School event');
 assert.equal(parseIssue({...issue,state:'closed'}),null);

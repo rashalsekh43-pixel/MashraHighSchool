@@ -99,9 +99,18 @@ async function refresh(){
   let admin=false, github=false;
   try{
     const result=await api();
+    github=!!result.github;
+    // Shared Cloudflare egress can exhaust GitHub's anonymous API allowance.
+    if(github && result.unavailable){
+      const {parseIssue,feedURL}=await import('./feed.mjs');
+      const response=await fetch(feedURL,{credentials:'omit',referrerPolicy:'no-referrer'});
+      if(response.ok){
+        result.entries=(await response.json()).map(parseIssue).filter(Boolean);
+        result.unavailable=false;
+      }
+    }
     entries=result.entries;
     admin=result.admin;
-    github=!!result.github;
     connected=!result.unavailable;
   }catch{
     connected=false;
