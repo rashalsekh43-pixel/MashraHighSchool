@@ -1,3 +1,13 @@
+const schema = [
+  `CREATE TABLE IF NOT EXISTS entries (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER NOT NULL,
+ kind TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
+ grade INTEGER, subject TEXT
+)`,
+  `CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, expires INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS attempts (ip TEXT PRIMARY KEY, count INTEGER, expires INTEGER)`,
+];
+
 function reply(data,status=200,cookie){
   const headers={'Cache-Control':'no-store'};
   if(cookie) headers['Set-Cookie']='__Host-school='+cookie+'; Path=/; Secure; HttpOnly; SameSite=Strict';
@@ -15,6 +25,9 @@ export async function onRequest({request,env}){
   const {DB,ADMIN_PASSWORD}=env;
   if(!DB) return fail('Connect the school database first.',503);
   const sql=(query,...values)=>values.length?DB.prepare(query).bind(...values):DB.prepare(query);
+  // A fresh D1 binding can initialize itself on first use.
+  const tables=await sql("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('entries','sessions','attempts')").first();
+  if(tables.n<3) await DB.batch(schema.map(query=>DB.prepare(query)));
   const now=Date.now();
   const token=request.headers.get('Cookie')?.match(/(?:^|;\s*)__Host-school=([a-f0-9-]{36})(?:;|$)/)?.[1]||'';
   const admin=!!(token && await sql('SELECT 1 FROM sessions WHERE token=? AND expires>?',token,now).first());

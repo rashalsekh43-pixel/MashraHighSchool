@@ -1,9 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { onRequest } from './functions/api.js';
 const db=new DatabaseSync(':memory:');
-db.exec(readFileSync('schema.sql','utf8'));
 const DB={
   prepare(q){
     const stmt=db.prepare(q);

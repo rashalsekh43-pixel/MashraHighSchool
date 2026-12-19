@@ -2,7 +2,7 @@
 
 Deploy with Cloudflare Pages and Pages Functions. Static hosting alone cannot run the admin API.
 
-1. Create a D1 database named `mhs-notices`. Run the three statements in `schema.sql` in the D1 console.
+1. Create a D1 database named `mhs-notices`. The API initializes tables on first use.
 2. In the Pages project, select the repository root, no framework, no build command and output directory `public`. Keep the functions directory at the repository root.
 3. In Settings → Bindings, add the D1 database with variable name `DB`. In Variables and Secrets add an encrypted secret named `ADMIN_PASSWORD`. Use a unique randomly generated password of at least 16 characters. Never commit it.
 4. Redeploy after changing settings. Use separate credentials and a separate database for previews. The example Wrangler file is optional for CLI users.
