@@ -138,7 +138,7 @@ async function refresh(){
       $('items').append(node('p',(e.grade?'Class '+e.grade+' · '+e.subject+' · ':'')+e.title),remove);
     }
   }
-  if(!$('board').childElementCount) $('board').append(node('article',connected?'No notices have been posted yet.':'Notices are temporarily unavailable. Please check back later.'));
+  if(!$('board').childElementCount) $('board').append(node('article',connected?'No additional notices.':'Additional notices are temporarily unavailable. Please check back later.'));
   renderLesson();
 }
 async function act(method,data,button){
