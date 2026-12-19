@@ -46,8 +46,12 @@
 <footer><a href="#home">↑ Mashra High School</a> · <a href="#admin">Admin login</a> · <a href="https://rashal-dev.pages.dev">Contact developer</a></footer>
 </main>
 <dialog><button id="close" aria-label="Close">×</button><h2>School admin</h2>
-<form id="login"><label>Admin password<input type="password" autocomplete="current-password" name="password" required></label><button class="pill">Sign in</button></form>
-<div id="panel" hidden><button id="logout">Sign out</button>
+<form id="login" hidden><label>Admin password<input type="password" autocomplete="current-password" name="password" required></label><button class="pill">Sign in</button></form>
+<div id="panel" hidden><div id="github" hidden>
+<p>Only the school repository owner can publish. Prepare a public post below, then sign in on GitHub and tap <b>Create</b>. Keep the title prefix. Updates can take 90 seconds.</p>
+<a href="https://github.com/rashalsekh43-pixel/MashraHighSchool/issues?q=is%3Aissue+author%3Arashalsekh43-pixel">Manage posts on GitHub ↗</a>
+<p>Close a published issue to remove it here. Never include private student information.</p>
+</div><button id="logout">Sign out</button>
 <form id="publish">
 <label>Publish to<select name="kind"><option value="notice">Notice board</option><option value="lecture">YouTube lectures</option><option value="resource">Study materials</option></select></label>
 <div id="target" hidden><label>Class<select name="grade"></select></label><label>Subject<select name="subject"></select></label></div>
