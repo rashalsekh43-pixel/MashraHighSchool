@@ -1,3 +1,4 @@
+import { githubFeed } from '../github-feed.js';
 const schema = [
   `CREATE TABLE IF NOT EXISTS entries (
  id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER NOT NULL,
@@ -23,6 +24,7 @@ function video(url){
 }
 export async function onRequest({request,env}){
   const {DB,ADMIN_PASSWORD}=env;
+  if(!DB && request.method==='GET') return githubFeed();
   if(!DB) return fail('Connect the school database first.',503);
   const sql=(query,...values)=>values.length?DB.prepare(query).bind(...values):DB.prepare(query);
   // A fresh D1 binding can initialize itself on first use.

@@ -96,18 +96,25 @@ async function api(method='GET',data){
   return result;
 }
 async function refresh(){
-  let admin=false;
+  let admin=false, github=false;
   try{
     const result=await api();
     entries=result.entries;
     admin=result.admin;
-    connected=true;
+    github=!!result.github;
+    connected=!result.unavailable;
   }catch{
     connected=false;
     entries=[];
   }
-  $('login').hidden=admin;
-  $('panel').hidden=!admin;
+  $('login').hidden=admin || github || !connected;
+  $('panel').hidden=!admin && !github;
+  $('github').hidden=!github;
+  $('logout').hidden=github;
+  $('items').previousElementSibling.hidden=github;
+  form.querySelector('button').textContent=github?'Continue to GitHub ↗':'Publish';
+  fields.body.maxLength=github?1200:4000;
+  if(!connected) $('message').textContent='Unable to load posts. Please try again later.';
   $('board').replaceChildren();
   $('items').replaceChildren();
   for(const e of entries){
@@ -139,7 +146,20 @@ async function act(method,data,button){
 }
 $('login').onsubmit=form.onsubmit=e=>{
   e.preventDefault();
-  act('POST',Object.fromEntries(new FormData(e.target)),e.submitter);
+  const data=Object.fromEntries(new FormData(e.target));
+  if(e.target===form && !$('github').hidden){
+    const {kind,grade,subject,title,body}=data;
+    const scope=kind==='notice'?'':' '+grade+' '+subject;
+    if(!title.trim() || !body.trim()) return $('message').textContent='Enter a title and content.';
+    if(kind!=='notice'){
+      if(!URL.canParse(body) || new URL(body).protocol!=='https:') return $('message').textContent='Enter an HTTPS link.';
+      if(kind==='lecture' && !['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(new URL(body).hostname)) return $('message').textContent='Enter a YouTube link.';
+    }
+    const params=new URLSearchParams({title:'[MHS '+kind+scope+'] '+title.trim(),body:body.trim()});
+    window.open('https://github.com/rashalsekh43-pixel/MashraHighSchool/issues/new?'+params,'_blank','noopener,noreferrer');
+    return;
+  }
+  act('POST',data,e.submitter);
 };
 fields.grade.onchange=()=>options(fields.subject,subjects(fields.grade.value));
 fields.grade.onchange();
